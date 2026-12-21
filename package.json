@@ -1,0 +1,20 @@
+{
+  "name": "wa-monitor-dashboard",
+  "version": "1.0.0",
+  "description": "Dashboard untuk memantau banyak akun WhatsApp sekaligus via multi-device linking",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "^6.7.9",
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5",
+    "qrcode": "^1.5.3",
+    "pino": "^9.2.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
