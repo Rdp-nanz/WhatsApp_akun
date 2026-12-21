@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Panel Akun — WA Monitor</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="rail">
+      <div class="rail-head">
+        <span class="dot"></span>
+        <h1>Panel Akun</h1>
+      </div>
+      <button id="btnAdd" class="btn-add">+ Tautkan akun baru</button>
+      <div id="accountList" class="account-list"></div>
+    </aside>
+
+    <main class="stage">
+      <div id="emptyState" class="empty-state">
+        <p>Pilih sebuah akun di sebelah kiri, atau tautkan akun baru untuk mulai memantau.</p>
+      </div>
+
+      <div id="activeAccount" class="active-account hidden">
+        <header class="stage-head">
+          <div>
+            <h2 id="activeName">—</h2>
+            <span id="activeStatus" class="status-pill">—</span>
+          </div>
+          <button id="btnLogout" class="btn-danger">Putuskan akun</button>
+        </header>
+
+        <div id="messageFeed" class="message-feed"></div>
+
+        <form id="sendForm" class="send-form">
+          <input id="sendTo" type="text" placeholder="Nomor tujuan, mis. 6281234567890" required />
+          <input id="sendText" type="text" placeholder="Tulis pesan…" required />
+          <button type="submit">Kirim</button>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <div id="qrModal" class="modal hidden">
+    <div class="modal-card">
+      <h3>Tautkan perangkat</h3>
+      <p>Buka WhatsApp di ponsel akun yang ingin dipantau, lalu:</p>
+      <ol>
+        <li>Ketuk <strong>Setelan</strong> → <strong>Perangkat tertaut</strong></li>
+        <li>Ketuk <strong>Tautkan perangkat</strong></li>
+        <li>Pindai kode QR di bawah ini</li>
+      </ol>
+      <div class="qr-box">
+        <img id="qrImage" alt="Kode QR WhatsApp" />
+        <p id="qrWaiting">Menyiapkan kode QR…</p>
+      </div>
+      <button id="btnCloseModal" class="btn-secondary">Tutup</button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
